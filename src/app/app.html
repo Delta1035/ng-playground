@@ -1,0 +1,63 @@
+<div class="app-shell">
+  <app-header
+    (formatClick)="onFormat()"
+    (resetClick)="onReset()"
+    (shareClick)="onShare()"
+  />
+
+  <div class="workspace">
+    <!-- Editor pane -->
+    <div class="pane pane-editor" [style.width.%]="splitPct()">
+      <div class="pane-bar">
+        <span class="pane-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+          TypeScript
+        </span>
+      </div>
+      <app-editor
+        #editor
+        class="editor"
+        [code]="code()"
+        (codeChange)="onCodeChange($event)"
+      />
+    </div>
+
+    <!-- Drag handle -->
+    <div
+      class="drag-handle"
+      (mousedown)="startDrag($event)"
+      title="Drag to resize"
+    >
+      <div class="drag-dots">
+        @for (_ of [1,2,3,4,5,6]; track $index) {
+          <span class="dot"></span>
+        }
+      </div>
+    </div>
+
+    <!-- Preview pane: fills remaining space via flex: 1 in CSS -->
+    <div class="pane pane-preview">
+      <div class="pane-bar">
+        <span class="pane-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          Preview
+        </span>
+        @if (previewError()) {
+          <span class="error-badge">Error</span>
+        }
+      </div>
+      <app-preview
+        class="preview"
+        [html]="previewHtml()"
+        [error]="previewError()"
+      />
+    </div>
+  </div>
+</div>

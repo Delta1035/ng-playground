@@ -1,0 +1,16 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.editor-wrapper {
+  flex: 1;
+  overflow: hidden;
+  background: #1e1e1e;
+}
+
+.editor-container {
+  width: 100%;
+  height: 100%;
+}
